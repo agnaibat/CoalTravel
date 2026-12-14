@@ -18,6 +18,8 @@ window.SCENES = (function(){
   .sc-glow{ transform-box:fill-box; transform-origin:50% 50%; animation:scGlow 5s ease-in-out infinite; }
   .sc-shimmer{ animation:scShimmer 2.6s ease-in-out infinite; }
   .sc-bird{ animation:scBird 18s linear infinite; }
+  .sc-swim{ animation:scSwim 16s linear infinite; }
+  .sc-camel{ animation:scCamel 40s linear infinite; }
   @keyframes scFloat{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-9px) } }
   @keyframes scDrift{ from{ transform:translateX(-22px) } to{ transform:translateX(22px) } }
   @keyframes scSway{ from{ transform:rotate(-5deg) } to{ transform:rotate(5deg) } }
@@ -27,6 +29,8 @@ window.SCENES = (function(){
   @keyframes scGlow{ 0%,100%{ transform:scale(1); opacity:.75 } 50%{ transform:scale(1.12); opacity:1 } }
   @keyframes scShimmer{ 0%,100%{ opacity:.35 } 50%{ opacity:.9 } }
   @keyframes scBird{ from{ transform:translateX(-60px) } to{ transform:translateX(460px) } }
+  @keyframes scSwim{ from{ transform:translateX(-40px) } to{ transform:translateX(440px) } }
+  @keyframes scCamel{ from{ transform:translateX(0) } to{ transform:translateX(-160px) } }
   @media (prefers-reduced-motion: reduce){
     .scene-svg *{ animation:none !important; }
   }`;
@@ -227,7 +231,128 @@ window.SCENES = (function(){
     ${palm(372, 242, .85, "#3B2737", "#3B2737", 1)}`);
   }
 
-  const MAP = { china, turkey, maldives, phuquoc };
+
+  /* ---------- Китай · Хайнань: бухта, павильон, отели, пальмы ---------- */
+  function hainan(u){
+    let towers = "";
+    [[236,58,18],[258,74,20],[282,50,16],[302,66,18],[322,44,14]].forEach(([x,h,w]) => {
+      towers += `<rect x="${x}" y="${150-h}" width="${w}" height="${h}" rx="2" fill="#EAF4F7"/>`;
+      for (let y = 150-h+5; y < 146; y += 6) towers += `<rect x="${x+3}" y="${y}" width="${w-6}" height="2" fill="#9CC9DA"/>`;
+    });
+    return wrap(`<defs>
+      ${lin(u+"s", [[0,"#6FC1E6"],[1,"#D4F1F4"]])}
+      ${lin(u+"w", [[0,"#27B7C4"],[.6,"#1592B0"],[1,"#0D6F94"]])}
+      ${glow(u+"g", "#FFFBE2")}
+    </defs>
+    <rect width="400" height="250" fill="url(#${u}s)"/>
+    <circle cx="336" cy="44" r="54" fill="url(#${u}g)" class="sc-glow"/>
+    <circle cx="336" cy="44" r="17" fill="#FFFDEE"/>
+    ${cloud(60, 30, .85, "rgba(255,255,255,.95)", "sc-drift")}
+    ${cloud(200, 54, .55, "rgba(255,255,255,.85)", "sc-drift2")}
+    ${bird(150, 70, .8, -3, "#2E5D72")}
+    <path d="M150 156 Q200 96 250 132 Q290 92 340 126 Q372 108 400 120 V160 H150Z" fill="#6DAE84"/>
+    ${towers}
+    <path d="M196 160 Q260 132 330 150 Q370 140 400 146 V165 H196Z" fill="#4C9670"/>
+    <rect y="154" width="400" height="96" fill="url(#${u}w)"/>
+    <path d="M0 154 H400" stroke="#C7F4F4" stroke-width="1.4" opacity=".8"/>
+    <path d="M0 150 Q40 112 92 124 Q130 130 150 162 L0 172Z" fill="#7A6A5C"/>
+    <path d="M0 140 Q40 104 88 116 Q110 120 120 130 Q70 122 0 150Z" fill="#4C9670"/>
+    <g transform="translate(64 118)">
+      <rect x="-24" y="0" width="48" height="5" fill="#8C3A2E"/>
+      <path d="M-18 0 V-20 M-6 0 V-20 M6 0 V-20 M18 0 V-20" stroke="#D4402F" stroke-width="3"/>
+      <rect x="-22" y="-23" width="44" height="4" fill="#B8352A"/>
+      <path d="M-34 -22 Q-26 -24 -22 -32 L22 -32 Q26 -24 34 -22 Q0 -27 -34 -22Z" fill="#2F6E5A"/>
+      <path d="M-24 -32 Q-14 -34 -10 -42 L10 -42 Q14 -34 24 -32Z" fill="#2F6E5A"/>
+      <circle cx="0" cy="-45" r="2.5" fill="#F2C744"/>
+    </g>
+    <g transform="translate(270 170)"><g class="sc-bob"><path d="M-14 0 H14 L10 5 H-10Z" fill="#fff"/><path d="M0 0 V-20 L12 -2Z" fill="#fff"/><path d="M-1 -1 V-16 L-9 -2Z" fill="#F7C35F"/></g></g>
+    <path d="M150 250 Q190 206 280 204 Q350 204 400 214 V250Z" fill="#F7E4BE"/>
+    <path d="M168 250 Q205 214 290 212 Q350 212 400 222" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".75" class="sc-wave"/>
+    <g transform="translate(330 222)"><path d="M0 0 V-24" stroke="#fff" stroke-width="1.5"/><path d="M-16 -22 Q0 -36 16 -22Z" fill="#E85D4A"/><path d="M-6 -22 Q0 -34 6 -22Z" fill="#fff"/></g>
+    ${palm(372, 236, .95, "#8A5A35", "#2E9A5E", -1)}
+    ${palm(232, 238, .7, "#8A5A35", "#3DB06E", 1)}
+    <g class="sc-wave" stroke="#E6FFFB" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"><path d="M30 196 q8 -4 16 0 t16 0 t16 0"/><path d="M110 222 q8 -4 16 0 t16 0"/><path d="M60 176 q6 -3 12 0 t12 0"/></g>`);
+  }
+
+  /* ---------- Таиланд: скалы-острова, лодка лонгтейл, золотая ступа ---------- */
+  function thailand(u){
+    const rock = (x, b, w, h, c1, c2) => `<path d="M${x-w} ${b} Q${x-w*1.05} ${b-h*0.75} ${x-w*0.6} ${b-h} Q${x} ${b-h*1.12} ${x+w*0.55} ${b-h*0.95} Q${x+w*1.08} ${b-h*0.6} ${x+w} ${b}Z" fill="${c1}"/>
+      <path d="M${x-w*0.66} ${b-h*0.96} Q${x} ${b-h*1.14} ${x+w*0.58} ${b-h*0.94} Q${x+w*0.5} ${b-h*0.78} ${x+w*0.2} ${b-h*0.84} Q${x-w*0.2} ${b-h*0.74} ${x-w*0.5} ${b-h*0.86}Z" fill="${c2}"/>
+      <path d="M${x-w*0.3} ${b-h*0.7} V${b-h*0.2} M${x+w*0.3} ${b-h*0.6} V${b-h*0.25}" stroke="rgba(0,0,0,.12)" stroke-width="3" stroke-linecap="round"/>`;
+    return wrap(`<defs>
+      ${lin(u+"s", [[0,"#7FCBEA"],[.7,"#CFEFF0"],[1,"#FFE9C6"]])}
+      ${lin(u+"w", [[0,"#33C2B0"],[.5,"#18A0A4"],[1,"#0C7486"]])}
+      ${glow(u+"g", "#FFF7D6")}
+    </defs>
+    <rect width="400" height="250" fill="url(#${u}s)"/>
+    <circle cx="300" cy="60" r="62" fill="url(#${u}g)" class="sc-glow"/>
+    <circle cx="300" cy="60" r="20" fill="#FFFBE6"/>
+    ${cloud(30, 40, .8, "rgba(255,255,255,.9)", "sc-drift")}
+    ${cloud(180, 22, .6, "rgba(255,255,255,.8)", "sc-drift2")}
+    ${bird(210, 76, .8, -5, "#2E5D72")}
+    <rect y="146" width="400" height="104" fill="url(#${u}w)"/>
+    <path d="M0 146 H400" stroke="#CFF6EE" stroke-width="1.4" opacity=".8"/>
+    ${rock(250, 150, 22, 58, "#A99886", "#4FA867")}
+    ${rock(352, 152, 34, 92, "#9A8775", "#3F9A5C")}
+    ${rock(300, 154, 16, 40, "#B3A391", "#5DB574")}
+    <g transform="translate(250 84)">
+      <path d="M-7 8 Q-8 -2 0 -6 Q8 -2 7 8Z" fill="#E8B33A"/><path d="M0 -6 L0 -20" stroke="#E8B33A" stroke-width="2.4"/>
+      <circle cx="0" cy="-21" r="1.6" fill="#F7D46B"/><rect x="-9" y="8" width="18" height="3" fill="#D9A02A"/>
+    </g>
+    <path d="M0 160 Q50 120 110 140 Q150 150 166 170 L0 178Z" fill="#8F7D6A"/>
+    <path d="M0 150 Q46 116 102 132 Q124 138 136 150 Q70 138 0 162Z" fill="#3F9A5C"/>
+    <g class="sc-shimmer" stroke="#E8FFF8" stroke-width="2" stroke-linecap="round"><path d="M220 170 H250 M280 190 H320 M240 210 H262"/></g>
+    <g transform="translate(160 202)"><g class="sc-bob">
+      <path d="M-44 0 Q-10 10 30 4 Q44 0 50 -14 Q40 -6 28 -4 L-40 -6Z" fill="#7A4A2A"/>
+      <path d="M-40 -6 L28 -4" stroke="#B9824F" stroke-width="2"/>
+      <path d="M40 -10 Q46 -18 50 -14" stroke="#E85D4A" stroke-width="2.5" fill="none"/>
+      <path d="M46 -14 l4 6 M48 -15 l6 4" stroke="#F7C35F" stroke-width="2"/>
+      <path d="M-20 -6 V-16 H10 V-6" fill="#F3E3C8" stroke="#B9824F" stroke-width="1"/>
+      <path d="M-24 -16 H14" stroke="#2F9C95" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-44 -2 L-56 6" stroke="#5B3A22" stroke-width="2"/>
+    </g></g>
+    <path d="M0 250 V224 Q60 214 120 226 Q150 232 170 250Z" fill="#F7E4BE"/>
+    ${palm(40, 232, .85, "#8A5A35", "#2E9A5E", 1)}
+    <g class="sc-wave" stroke="#E6FFFB" stroke-width="2" stroke-linecap="round" fill="none" opacity=".8"><path d="M200 236 q8 -4 16 0 t16 0 t16 0"/><path d="M320 214 q8 -4 16 0 t16 0"/><path d="M70 196 q6 -3 12 0 t12 0"/></g>`);
+  }
+
+  /* ---------- Египет: пирамиды, верблюд, Красное море и рифы ---------- */
+  function egypt(u){
+    const fish = (y, c, s, d) => `<g transform="translate(0 ${y}) scale(${s})"><g class="sc-swim" style="animation-delay:${d}s"><path d="M0 0 Q8 -6 16 0 Q8 6 0 0Z M0 0 L-6 -4 L-6 4Z" fill="${c}"/><circle cx="12" cy="-1" r="1" fill="#1D2B3A"/></g></g>`;
+    const coral = (x, y, c, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M0 0 Q-2 -10 -8 -16 Q-4 -12 -2 -8 Q-2 -18 2 -22 Q2 -14 4 -10 Q8 -18 12 -16 Q6 -10 6 0Z"/></g>`;
+    return wrap(`<defs>
+      ${lin(u+"s", [[0,"#F6B07A"],[.5,"#FAD39E"],[1,"#FDEACB"]])}
+      ${lin(u+"w", [[0,"#2AA6C2"],[.45,"#1B79AA"],[1,"#164E86"]])}
+      ${glow(u+"g", "#FFF0C4")}
+    </defs>
+    <rect width="400" height="250" fill="url(#${u}s)"/>
+    <circle cx="96" cy="86" r="70" fill="url(#${u}g)" class="sc-glow"/>
+    <circle cx="96" cy="86" r="26" fill="#FFF1C8"/>
+    ${cloud(250, 30, .7, "rgba(255,238,215,.8)", "sc-drift")}
+    ${bird(180, 60, .8, -4, "#6A4A3A")}
+    <path d="M0 150 Q60 128 140 140 Q220 124 300 138 Q360 130 400 136 V160 H0Z" fill="#EBBF85"/>
+    <g>
+      <path d="M150 140 L196 86 L240 140Z" fill="#E6B06E"/><path d="M196 86 L240 140 L212 140Z" fill="#C88A4C"/>
+      <path d="M232 140 L262 104 L292 140Z" fill="#E3AB68"/><path d="M262 104 L292 140 L274 140Z" fill="#C4864A"/>
+      <path d="M118 140 L138 116 L158 140Z" fill="#E8B675"/><path d="M138 116 L158 140 L150 140Z" fill="#CB9152"/>
+    </g>
+    <path d="M0 152 Q90 138 190 150 Q290 140 400 148 V168 H0Z" fill="#E2AE70"/>
+    <g transform="translate(340 152)"><g class="sc-camel"><g transform="scale(-1 1)" fill="#7A4E32">
+      <path d="M-16 -14 Q-15 -25 -5 -23 Q0 -33 7 -24 Q12 -22 14 -17 L20 -27 Q22 -33 28 -31 L31 -28 L25 -25 L19 -13 Q15 -8 9 -8 L-12 -8 Q-18 -9 -16 -14Z"/>
+      <path d="M-17 -13 Q-22 -10 -20 -4" stroke="#7A4E32" stroke-width="1.5" fill="none"/>
+      <rect x="-13" y="-9" width="2.4" height="9" rx="1"/><rect x="-7" y="-9" width="2.4" height="9" rx="1"/><rect x="5" y="-9" width="2.4" height="9" rx="1"/><rect x="11" y="-9" width="2.4" height="9" rx="1"/>
+    </g></g></g>
+    <rect y="164" width="400" height="86" fill="url(#${u}w)"/>
+    <path d="M0 164 Q100 160 200 165 Q300 170 400 163" stroke="#BFF0F5" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M0 250 V214 Q60 206 120 222 Q150 232 160 250Z" fill="#F4D5A2"/>
+    <g transform="translate(64 214)"><path d="M0 0 V-26" stroke="#fff" stroke-width="1.6"/><path d="M-18 -24 Q0 -40 18 -24Z" fill="#2F9C95"/><path d="M-7 -24 Q0 -38 7 -24Z" fill="#fff"/></g>
+    ${coral(200, 250, "#F08A68", 1.2)}${coral(226, 250, "#F7C35F", .9)}${coral(300, 250, "#E85D8A", 1.3)}${coral(330, 250, "#F08A68", .8)}${coral(372, 250, "#F7C35F", 1.1)}
+    <ellipse cx="270" cy="250" rx="60" ry="10" fill="#E9C893" opacity=".5"/>
+    ${fish(212, "#F7C35F", 1.6, 0)}${fish(232, "#E85D4A", 1.3, -6)}${fish(196, "#7FE3DA", 1.1, -11)}${fish(240, "#F7C35F", 1, -3)}
+    <g class="sc-wave" stroke="#E6FFFB" stroke-width="2" stroke-linecap="round" fill="none" opacity=".75"><path d="M190 182 q8 -4 16 0 t16 0 t16 0"/><path d="M320 176 q8 -4 16 0 t16 0"/></g>`);
+  }
+
+  const MAP = { china, turkey, maldives, phuquoc, hainan, thailand, egypt };
   function render(key){
     const f = MAP[key] || maldives;
     return f("sc" + (++uid) + "_");
