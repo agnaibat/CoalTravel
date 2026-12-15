@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Куда полетит победитель? — итоги</title>
+<title>Куда полетят победители? — итоги</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -291,7 +291,7 @@ function sceneHTML(st){
     case "intro": return `
       <section class="scene intro">
         <img class="logo pop" src="${LOGO}" alt="Kazakhmys Coal" />
-        <h1 class="big-title rise" style="--d:.5s">${esc(POLL_QUESTION).replace(/победитель/i, m => `<em class="gold-txt">${m}</em>`)}</h1>
+        <h1 class="big-title rise" style="--d:.5s">${esc(POLL_QUESTION).replace(/победители/i, m => `<em class="gold-txt">${m}</em>`)}</h1>
         <div class="lead rise" style="--d:.9s">${esc(POLL_TITLE)}${TRIP_DATE ? " · " + esc(TRIP_DATE) : ""} · подводим итоги</div>
         <div class="hint-pulse rise" style="--d:1.6s">Нажмите пробел, чтобы начать</div>
       </section>`;
@@ -354,10 +354,10 @@ function sceneHTML(st){
       if (items.length > 1){
         return `
         <section class="scene">
-          ${head("Направление для победителя", "Поровну!")}
+          ${head("Направление для победителей", "Поровну!")}
           <div class="multi">${items.map((d, k) => postcard(d, "pop", `--d:${.2 + k * .3}s`)).join("")}</div>
           <div class="pvotes rise" style="--d:1.2s"><b class="cnt" data-to="${st.g.n}" data-delay="1200">0</b><span>${plural(st.g.n, "голос", "голоса", "голосов")} у каждого</span><em>${pct(st.g.n)}%</em></div>
-          <div class="multi-note rise" style="--d:1.4s">Выбор за победителем</div>
+          <div class="multi-note rise" style="--d:1.4s">Выбор за победителями</div>
         </section>`;
       }
       const d = items[0];
@@ -367,7 +367,7 @@ function sceneHTML(st){
         <div class="winshade"></div>
         <div class="jet">${PLANE}</div>
         <div class="content">
-          <div class="eyebrow rise" style="--d:.4s">Победитель летит</div>
+          <div class="eyebrow rise" style="--d:.4s">Победители летят</div>
           <div class="wname pop" style="--d:.6s">${esc(d.name)}</div>
           <div class="wtag rise" style="--d:1s">${esc(d.tagline)}</div>
           <div class="rise" style="--d:1.15s;display:flex;justify-content:center">${wx(d)}</div>
@@ -401,8 +401,8 @@ function sceneHTML(st){
       const items = st.g.items, d = items[0], total = S.data.total;
       return `
       <section class="scene finale" style="padding-top:5rem;padding-bottom:5rem">
-        <div class="eyebrow rise">${items.length > 1 ? "Выбор за победителем" : "Счастливого пути"}</div>
-        <h1 class="rise gold-txt" style="--d:.3s">${items.length > 1 ? "Чемоданы собраны!" : "Победитель, пакуйте чемоданы!"}</h1>
+        <div class="eyebrow rise">${items.length > 1 ? "Выбор за победителями" : "Счастливого пути"}</div>
+        <h1 class="rise gold-txt" style="--d:.3s">${items.length > 1 ? "Чемоданы собраны!" : "Победители, пакуйте чемоданы!"}</h1>
         <div class="pass pop" style="--acc:${d.accent};--d:.7s">
           <div class="pass-main">
             <div class="pass-top"><img src="${LOGO}" alt="" /><span>Посадочный талон<br>${esc(POLL_TITLE)}</span></div>
@@ -411,7 +411,7 @@ function sceneHTML(st){
               <div class="path"><div class="plane">${PLANE}</div></div>
               <div class="pt to"><b>${items.map(x => esc(x.code)).join(" / ")}</b><span>${items.map(x => esc(x.name)).join(" или ")}</span></div>
             </div>
-            <div class="pass-note">Пассажир: <b>победитель конкурса</b> · Класс: заслуженный отдых</div>
+            <div class="pass-note">Пассажиры: <b>победители конкурса</b> · Класс: заслуженный отдых</div>
           </div>
           <div class="pass-stub"><div class="pic">${pic(d)}</div></div>
         </div>

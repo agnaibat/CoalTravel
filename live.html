@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Голосование в прямом эфире — Куда полетит победитель?</title>
+<title>Голосование в прямом эфире — Куда полетят победители?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600;1,700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@ function layout(){
       <img class="logo" src="${LOGO}" alt="Kazakhmys Coal" />
       <div class="title">
         <div class="eyebrow">${esc(POLL_TITLE)}${TRIP_DATE ? " · " + esc(TRIP_DATE) : ""}</div>
-        <h1>${esc(POLL_QUESTION).replace(/победитель/i, m => `<em>${m}</em>`)}</h1>
+        <h1>${esc(POLL_QUESTION).replace(/победители/i, m => `<em>${m}</em>`)}</h1>
       </div>
       <div class="status">
         <div class="live" id="live"><i></i>Прямой эфир</div>
